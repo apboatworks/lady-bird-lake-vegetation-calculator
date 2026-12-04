@@ -6,7 +6,9 @@ Choose an inclusive start and end date to estimate mean visible vegetation-like 
 
 [Download the Windows setup EXE](https://github.com/apboatworks/lady-bird-lake-vegetation-calculator/releases/latest/download/LadyBirdLakeVegetationCalculator-Setup.exe) or use the portable ZIP from the [Releases page](https://github.com/apboatworks/lady-bird-lake-vegetation-calculator/releases/latest).
 
-The setup extracts the application to a folder on a 64-bit Windows 10 or 11 PC. Open **Lady Bird Lake Vegetation Calculator.exe** from that folder. For the portable ZIP, extract the full archive and keep `_internal` beside the executable. Release notes include the SHA-256 checksums. Windows may show a warning because the application and setup are unsigned.
+The setup extracts the application to a folder on a 64-bit Windows 10 or 11 PC. Install the free Microsoft Visual C++ v14 x64 Redistributable first if setup prompts for it. The portable ZIP uses the same prerequisite. [Microsoft's x64 runtime installer](https://aka.ms/vc14/vc_redist.x64.exe)
+
+Open **Lady Bird Lake Vegetation Calculator.exe** from the application folder. For the portable ZIP, extract the full archive and keep `_internal` beside the executable. Release notes include SHA-256 checksums. Windows may show a warning because the application and setup are unsigned.
 
 The application runs locally. It sends the requested dates and public lake bounds to the Element 84 catalog and reads the matching Copernicus imagery over HTTPS. No account or API key is required.
 
@@ -40,11 +42,11 @@ From the project folder on 64-bit Windows, install the runtime dependencies and 
 
 ```powershell
 py -3.14 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt 'pyinstaller==6.22.3'
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt 'pyinstaller==6.22.3' 'numpy==2.5.5' 'rasterio==1.5.2' 'shapely==2.2.0' 'Pillow==13.0.0'
 .\.venv\Scripts\python.exe -m PyInstaller --clean --noconfirm windows-gui.spec
 ```
 
-The build appears in `dist/Lady Bird Lake Vegetation Calculator/`. Distribute the entire folder together so users can run the application and replace third-party DLLs.
+The build appears in `dist/Lady Bird Lake Vegetation Calculator/`. Distribute the entire folder together so users can run the application and replace third-party DLLs. The release build uses these exact wheels so it can verify and normalize their DLL import names for Microsoft's separately installed runtime.
 
 To create the offline setup EXE, use the NSIS 3.13 compiler and the repository's `installer.nsi` file.
 

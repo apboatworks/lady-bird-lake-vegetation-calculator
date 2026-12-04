@@ -1,7 +1,7 @@
 # -*- mode: python ; coding: utf-8 -*-
 
 from pathlib import Path
-from sys import base_prefix
+from sys import base_prefix, path
 
 from PyInstaller.utils.hooks import (
     collect_data_files,
@@ -11,6 +11,9 @@ from PyInstaller.utils.hooks import (
 )
 
 project = Path(SPECPATH)
+path.insert(0, str(project))
+from windows_build_runtime import prepare_binaries, verify_package
+
 datas = [
     (str(project / "data" / filename), "data")
     for filename in (
@@ -47,13 +50,8 @@ executable = EXE(
     upx=False,
 )
 
-# Windows 10 and 11 provide these components. Use the operating system's
-# copies rather than picking up redistributions from the build machine.
-application_binaries = [
-    entry for entry in analysis.binaries
-    if Path(entry[0]).name.lower() != "ucrtbase.dll"
-    and not Path(entry[0]).name.lower().startswith("api-ms-win-")
-]
+# Windows provides the Universal CRT, and users install Visual C++ separately.
+application_binaries = prepare_binaries(analysis.binaries, Path(workpath) / "system-runtime")
 
 collection = COLLECT(
     executable,
@@ -62,3 +60,5 @@ collection = COLLECT(
     name="Lady Bird Lake Vegetation Calculator",
     upx=False,
 )
+
+verify_package(Path(collection.name))
