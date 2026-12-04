@@ -1,0 +1,35 @@
+{
+  "bounds": [
+    616380,
+    3346310,
+    623920,
+    3352150
+  ],
+  "crs": "EPSG:32614",
+  "resolution_m": 1.25,
+  "attribution": "USDA NAIP",
+  "capture_label": "Aug 21–22, 2024",
+  "capture_dates": [
+    "2024-08-21",
+    "2024-08-22"
+  ],
+  "source_resolution_m": 0.6,
+  "source_crs": "EPSG:26914",
+  "source_description": "USDA National Agriculture Imagery Program (NAIP), published by the Farm Production and Conservation Business Center, Geospatial Enterprise Operations. Source Cooperative hosts the natural-color display copies.",
+  "license": "Public domain",
+  "license_url": "https://www.usgs.gov/national-map-supporting-themes",
+  "source_catalog_url": "https://source.coop/nthh/naip",
+  "source_urls": [
+    "https://data.source.coop/nthh/naip/tx/2024/60cm/rgb/30097/m_3009750_ne_14_060_20240822.tif",
+    "https://data.source.coop/nthh/naip/tx/2024/60cm/rgb/30097/m_3009742_se_14_060_20240822.tif",
+    "https://data.source.coop/nthh/naip/tx/2024/60cm/rgb/30097/m_3009751_nw_14_060_20240821.tif",
+    "https://data.source.coop/nthh/naip/tx/2024/60cm/rgb/30097/m_3009743_sw_14_060_20240821.tif"
+  ],
+  "source_citation": "USDA Farm Production and Conservation Business Center, Geospatial Enterprise Operations (NAIP).",
+  "source_item_ids": [
+    "tx_m_3009750_ne_14_060_20240822",
+    "tx_m_3009742_se_14_060_20240822",
+    "tx_m_3009751_nw_14_060_20240821",
+    "tx_m_3009743_sw_14_060_20240821"
+  ]
+}
